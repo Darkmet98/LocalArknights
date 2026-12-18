@@ -64,7 +64,7 @@ public class simpleCompat {
         }
     }
 
-    private static JSONObject activityTable() {
+    static JSONObject activityTable() {
         if (ACTIVITY_TABLE == null) {
             synchronized (simpleCompat.class) {
                 if (ACTIVITY_TABLE == null) {
