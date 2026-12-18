@@ -318,6 +318,222 @@ public class sandboxPerm {
         return handle("pinTopic", secret, jsonBody, request, response);
     }
 
+    @PostMapping(value = "/sandboxV2/alchemy", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_alchemy(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/alchemy", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/baseUpgrade", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_baseUpgrade(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/baseUpgrade", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/cook", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_cook(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/cook", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/discardAp", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_discardAp(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/discardAp", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/eatFood", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_eatFood(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/eatFood", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/enterChallenge", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_enterChallenge(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/enterChallenge", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/exitChallenge", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_exitChallenge(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/exitChallenge", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/getChallengeReward", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_getChallengeReward(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/getChallengeReward", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/load", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_load(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/load", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/monthBattleStart", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_monthBattleStart(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/monthBattleStart", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/monthBattleFinish", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_monthBattleFinish(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/monthBattleFinish", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/battleStart", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_battleStart(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/battleStart", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/battleFinish", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_battleFinish(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/battleFinish", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/learnTalent", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_learnTalent(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/learnTalent", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/register", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_register(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/register", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/release", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_release(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/release", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/racing/saveMark", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_racing_saveMark(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/racing/saveMark", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/removeSupply", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_removeSupply(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/removeSupply", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/setSupply", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_setSupply(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/setSupply", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/riftClose", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_riftClose(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/riftClose", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/riftCreate", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_riftCreate(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/riftCreate", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/riftSetDifficulty", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_riftSetDifficulty(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/riftSetDifficulty", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/riftSetTeam", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_riftSetTeam(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/riftSetTeam", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/riftSettle", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_riftSettle(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/riftSettle", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/setSquad", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_setSquad(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/setSquad", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/settleDay", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_settleDay(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/settleDay", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/shopBuy", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_shopBuy(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/shopBuy", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/startMission", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_startMission(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/startMission", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/switchMode", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_switchMode(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/switchMode", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/unlockTech", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_unlockTech(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/unlockTech", secret, jsonBody, request, response);
+    }
+
+    @PostMapping(value = "/sandboxV2/settleChallenge", produces = {"application/json;charset=UTF-8"})
+    public JSONObject v2x_settleChallenge(@RequestHeader(value = "secret", required = false) String secret,
+                         @RequestBody(required = false) JSONObject jsonBody,
+                         HttpServletRequest request, HttpServletResponse response) {
+        return handle("sandboxV2/settleChallenge", secret, jsonBody, request, response);
+    }
     // =====================================================================================
     // 兜底：sandboxV2 与其它未抓到的 /sandboxPerm 路径（安全空 delta，不 404/500）
     // =====================================================================================

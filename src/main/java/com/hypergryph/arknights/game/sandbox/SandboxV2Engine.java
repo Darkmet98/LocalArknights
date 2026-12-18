@@ -52,7 +52,14 @@ public final class SandboxV2Engine {
     /** 全部已实现端点（纯名）。 */
     public static final String[] ENDPOINTS = {
             "createGame", "guideLoad", "battleStart", "battleFinish", "extract",
-            "nextDay", "build", "homeBuildSave", "eventChoice", "settleGame"
+            "nextDay", "build", "homeBuildSave", "eventChoice", "settleGame",
+            "alchemy", "baseUpgrade", "cook", "discardAp", "eatFood",
+            "enterChallenge", "exitChallenge", "getChallengeReward", "load",
+            "monthBattleStart", "monthBattleFinish", "racing/battleStart",
+            "racing/battleFinish", "racing/learnTalent", "racing/register",
+            "racing/release", "racing/saveMark", "removeSupply", "setSupply", "settleChallenge",
+            "riftClose", "riftCreate", "riftSetDifficulty", "riftSetTeam", "riftSettle",
+            "setSquad", "settleDay", "shopBuy", "startMission", "switchMode", "unlockTech"
     };
 
     /** 响应附加字段在 playerDataDelta 之前的官方顺序（按端点形态；抓包逐条核对）。 */
@@ -67,22 +74,15 @@ public final class SandboxV2Engine {
 
     /** 按端点选择 playerDataDelta 之前的附加字段顺序。 */
     static String[] extraOrder(SandboxV2Ops.Ctx c) {
-        if (c.extras.containsKey("battleId")) {
-            return EXTRA_ORDER_BATTLE_START;
+        if (c.extras.isEmpty()) {
+            return new String[0];
         }
-        if (c.extras.containsKey("rewards")) {
-            return EXTRA_ORDER_BATTLE_FINISH;
+        if (c.extras.containsKey("battleId") && c.extras.containsKey("extraRunes")) {
+            // monthBattleStart / racingBattleStart / racingBattleFinish usan claves propias;
+            // si conviven con rewards (racingBattleFinish) el orden de inserción manda.
         }
-        if (c.extras.containsKey("toSquad")) {
-            return EXTRA_ORDER_ITEM;
-        }
-        if (c.extras.containsKey("item")) {
-            return new String[]{"item"};
-        }
-        if (c.extras.containsKey("finish")) {
-            return EXTRA_ORDER_EVENT;
-        }
-        return new String[0];
+        java.util.List<String> keys = new java.util.ArrayList<>(c.extras.keySet());
+        return keys.toArray(new String[0]);
     }
 
     private static final String[] FRESH_FILES = {
@@ -247,8 +247,16 @@ public final class SandboxV2Engine {
         while (e.endsWith("/")) {
             e = e.substring(0, e.length() - 1);
         }
+        if (e.startsWith("sandboxV2/")) {
+            return e.substring("sandboxV2/".length());
+        }
         if (e.contains("/sandboxV2/")) {
             return e.substring(e.indexOf("/sandboxV2/") + "/sandboxV2/".length());
+        }
+        for (String k : ENDPOINTS) {
+            if (k.equals(e)) {
+                return e;
+            }
         }
         if (e.contains("/")) {
             return e.substring(e.lastIndexOf('/') + 1);
