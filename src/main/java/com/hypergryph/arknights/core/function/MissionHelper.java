@@ -1974,6 +1974,9 @@ public static boolean ensureGuideV3(JSONObject user) {
         }
         int fixed = 0;
         for (String type : new ArrayList<>(missions.keySet())) {
+            if ("GUIDE_V3".equals(type)) {
+                continue;   // V3 见习任务由 ensureGuideV3/refreshGuideV3 管，不能被通用提升改回 state=2/progress=0
+            }
             JSONObject bucket = missions.getJSONObject(type);
             if (bucket == null) {
                 continue;

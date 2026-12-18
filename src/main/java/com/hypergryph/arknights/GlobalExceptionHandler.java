@@ -87,12 +87,15 @@ public class GlobalExceptionHandler {
             "/user/useItem",
             "/user/useItems",
             "/user/useRenameCard",
-            "/user/changeResume"
+            "/user/changeResume",
+            "/user/agreement/confirm"
     ));
 
     private static final Set<String> TELEMETRY_PATHS = new HashSet<>(Arrays.asList(
             "/batch_event", "/event_report", "/api/h", "/beat", "/event",
             "/error", "/syncPushMessage", "/pb/async",
+            // SDK 每局启动都会 POST /common/client-info（原为 404，客户端不依赖返回体）
+            "/common/client-info",
             // 埋点上报：公告页会 POST /analytics/collect（真正实现见 GameBulletinController，这里兜底）
             "/analytics/collect"
     ));

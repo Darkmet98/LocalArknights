@@ -476,11 +476,15 @@ public class campaignV2 {
             }
         }
 
-        // ② 轮换图：配置期次仍有效就保留，否则按时间表校准
+        // ② 轮换图：config.json 的 campaign.rotate/rGroup 为准（可以钉死成客户端数据里存在的图；
+        //    例如 Global 客户端没有 CN 的新图 camp_r_34，打开「Regular Tasks」页会因
+        //    GetStageZone 找不到 stage 而卡死）。只有配置没写这两个字段时才按表的时间窗校准。
         JSONObject actRotate = pickActiveWindow(rotateTimes, now);
         String wantRotate = cfg == null ? null : cfg.getString("rotate");
         String wantRGroup = cfg == null ? null : cfg.getString("rGroup");
-        if (actRotate != null && !windowActive(findWindow(rotateTimes, wantRGroup), now)) {
+        boolean rotatePinned = wantRotate != null && !wantRotate.isEmpty()
+                && wantRGroup != null && !wantRGroup.isEmpty();
+        if (!rotatePinned && actRotate != null) {
             ArknightsApplication.LOGGER.info("[campaignV2] open.rotate 按时间表同步为 {}（{}，原 {}/{}）",
                     actRotate.getString("stageId"), actRotate.getString("groupId"),
                     wantRotate, wantRGroup);
